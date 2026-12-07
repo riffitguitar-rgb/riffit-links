@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riffit Guitar | Links Oficiais</title>
+
+    <!-- Fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandRed: '#E50914',
+                        brandRedDark: '#DC2626',
+                        darkBg: '#141416',
+                        cardBg: '#111111',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Garante fundo escuro grafite suave e fluidez na rolagem */
+        html, body {
+            background-color: #141416;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animação suave de entrada (Fade + Slide Up) */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Atrasos escalonados para entrada elegante dos itens */
+        .delay-1 { animation-delay: 0.08s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.24s; }
+        .delay-4 { animation-delay: 0.32s; }
+        .delay-5 { animation-delay: 0.40s; }
+        .delay-6 { animation-delay: 0.48s; }
+
+        /* =============================================================== */
+        /* BOTÕES 3D COM EFEITO DE PROFUNDIDADE E RELEVO FÍSICO            */
+        /* =============================================================== */
+        .btn-3d {
+            background: linear-gradient(180deg, #1b1b1b 0%, #0e0e0e 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 5px 0 #050505,
+                0 6px 0 rgba(255, 255, 255, 0.22),
+                0 12px 22px -4px rgba(0, 0, 0, 0.85);
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.2s ease,
+                        border-color 0.2s ease;
+        }
+
+        .btn-3d:hover {
+            background: linear-gradient(180deg, #242424 0%, #141414 100%);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 7px 0 #050505,
+                0 8px 0 rgba(220, 38, 38, 0.85),
+                0 16px 28px -4px rgba(220, 38, 38, 0.28);
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 1px 0 #050505,
+                0 2px 0 rgba(255, 255, 255, 0.2),
+                0 4px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Botão 3D com destaque sutil em vermelho (Riffit Guitar) */
+        .btn-3d-red {
+            background: linear-gradient(180deg, #1f0d0f 0%, #110809 100%);
+            border: 1px solid rgba(220, 38, 38, 0.8);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                0 5px 0 #7f1d1d,
+                0 6px 0 #dc2626,
+                0 14px 26px -4px rgba(220, 38, 38, 0.35);
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.2s ease,
+                        border-color 0.2s ease;
+        }
+
+        .btn-3d-red:hover {
+            background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+            border-color: rgba(255, 255, 255, 0.65);
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                0 7px 0 #7f1d1d,
+                0 8px 0 rgba(255, 255, 255, 0.35),
+                0 18px 32px -4px rgba(220, 38, 38, 0.55);
+        }
+
+        .btn-3d-red:active {
+            transform: translateY(4px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 1px 0 #7f1d1d,
+                0 2px 0 #dc2626,
+                0 4px 10px rgba(220, 38, 38, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col items-center justify-between selection:bg-brandRed selection:text-white">
+
+    <!-- =================================================================== -->
+    <!-- FUNDO GEOMÉTRICO DE TRIÂNGULOS (Canvas Responsivo em Tela Cheia)    -->
+    <!-- =================================================================== -->
+    <canvas id="triangles-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Vinheta leve para manter leitura dos botões sem esconder os símbolos -->
+    <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(10,10,12,0.45)_100%)]"></div>
+
+    <!-- =================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL CENTRALIZADO                                     -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 w-full max-w-md mx-auto px-5 pt-14 pb-10 flex flex-col items-center flex-grow justify-center">
+
+        <!-- CABEÇALHO DO PERFIL (Sem símbolo acima do nome) -->
+        <header class="flex flex-col items-center text-center mb-10 animate-fade-up">
+            <!-- Título Principal -->
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[0.2em] text-white uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+                RIFFIT <span class="text-brandRed">GUITAR</span>
+            </h1>
+
+            <!-- Linha sutil de destaque em vermelho -->
+            <div class="mt-3 w-16 h-[3px] rounded-full bg-gradient-to-r from-transparent via-brandRed to-transparent"></div>
+
+            <!-- Subtítulo discreto -->
+            <p class="mt-3 text-xs sm:text-sm font-medium tracking-wider text-neutral-400 uppercase">
+                Aulas de Guitarra &bull; Cursos &bull; Conteúdo
+            </p>
+        </header>
+
+        <!-- =============================================================== -->
+        <!-- LISTA DE BOTÕES VERTICAIS 3D                                    -->
+        <!-- DICA: Substitua os links placeholder abaixo pelas suas URLs     -->
+        <!-- =============================================================== -->
+        <nav class="w-full flex flex-col gap-5" aria-label="Links principais">
+
+            <!-- BOTÃO 1: INSTAGRAM (Troque a URL em href) -->
+            <a href="https://instagram.com/seuusuario" target="_blank" rel="noopener noreferrer"
+               class="animate-fade-up delay-1 btn-3d group relative w-full flex items-center justify-between px-5 py-4 rounded-xl text-white">
+                <!-- Ícone Instagram -->
+                <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white transition-colors duration-200 group-hover:bg-brandRed group-hover:text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </span>
+                <!-- Texto do Botão -->
+                <span class="font-semibold text-base tracking-wide">Instagram</span>
+                <!-- Seta discreta -->
+                <svg class="w-5 h-5 text-neutral-400 transition-all duration-200 group-hover:text-brandRed group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+
+            <!-- BOTÃO 2: TIKTOK (Troque a URL em href) -->
+            <a href="https://tiktok.com/@seuusuario" target="_blank" rel="noopener noreferrer"
+               class="animate-fade-up delay-2 btn-3d group relative w-full flex items-center justify-between px-5 py-4 rounded-xl text-white">
+                <!-- Ícone TikTok -->
+                <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white transition-colors duration-200 group-hover:bg-brandRed group-hover:text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </span>
+                <!-- Texto do Botão -->
+                <span class="font-semibold text-base tracking-wide">TikTok</span>
+                <!-- Seta discreta -->
+                <svg class="w-5 h-5 text-neutral-400 transition-all duration-200 group-hover:text-brandRed group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+
+            <!-- BOTÃO 3: YOUTUBE (Troque a URL em href) -->
+            <a href="https://www.youtube.com/@riffit-w4i" target="_blank" rel="noopener noreferrer"
+               class="animate-fade-up delay-3 btn-3d group relative w-full flex items-center justify-between px-5 py-4 rounded-xl text-white">
+                <!-- Ícone YouTube -->
+                <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white transition-colors duration-200 group-hover:bg-brandRed group-hover:text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"></polygon>
+                    </svg>
+                </span>
+                <!-- Texto do Botão -->
+                <span class="font-semibold text-base tracking-wide">YouTube</span>
+                <!-- Seta discreta -->
+                <svg class="w-5 h-5 text-neutral-400 transition-all duration-200 group-hover:text-brandRed group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+
+            <!-- BOTÃO 4: RIFFIT GUITAR (Site Oficial - Destaque 3D em vermelho) -->
+            <a href="https://riffitguitar.com" target="_blank" rel="noopener noreferrer"
+               class="animate-fade-up delay-4 btn-3d-red group relative w-full flex items-center justify-between px-5 py-4 rounded-xl text-white">
+                <!-- Ícone Riffit Guitar (Palheta) -->
+                <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-brandRed text-white transition-colors duration-200 group-hover:bg-white group-hover:text-brandRed">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 22C8.5 22 4 14 4 8.5C4 4.5 7.2 3 12 3C16.8 3 20 4.5 20 8.5C20 14 15.5 22 12 22Z"/>
+                    </svg>
+                </span>
+                <!-- Texto do Botão -->
+                <span class="font-bold text-base tracking-wider uppercase">Riffit Guitar</span>
+                <!-- Seta discreta -->
+                <svg class="w-5 h-5 text-brandRed transition-all duration-200 group-hover:text-white group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+
+            <!-- MODELO DE 5º BOTÃO (Opcional: descomente quando quiser adicionar um novo link)
+            <a href="https://seu-novo-link.com" target="_blank" rel="noopener noreferrer"
+               class="animate-fade-up delay-5 btn-3d group relative w-full flex items-center justify-between px-5 py-4 rounded-xl text-white">
+                <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white transition-colors duration-200 group-hover:bg-brandRed group-hover:text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </span>
+                <span class="font-semibold text-base tracking-wide">Novo Link</span>
+                <svg class="w-5 h-5 text-neutral-400 transition-all duration-200 group-hover:text-brandRed group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+            -->
+
+        </nav>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- RODAPÉ MINIMALISTA                                                  -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 w-full py-6 text-center animate-fade-up delay-6">
+        <p class="text-xs text-neutral-500 tracking-wider">
+            &copy; <span id="year"></span> Riffit Guitar
+        </p>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- SCRIPT: FUNDO DE TRIÂNGULOS GEOMÉTRICOS + ANO ATUAL                 -->
+    <!-- =================================================================== -->
+    <!-- SCRIPT: FUNDO GEOMÉTRICO (TRIÂNGULOS, GUITARRAS E NOTAS) + ANO      -->
+    <!-- =================================================================== -->
+    <script>
+        (function () {
+            try {
+                // Atualiza o ano automaticamente no rodapé
+                const yearEl = document.getElementById('year');
+                if (yearEl) {
+                    yearEl.textContent = new Date().getFullYear();
+                }
+
+                const canvas = document.getElementById('triangles-bg');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+
+                let width = 0;
+                let height = 0;
+                let shapes = [];
+                let mouseX = 0;
+                let mouseY = 0;
+                let targetMouseX = 0;
+                let targetMouseY = 0;
+                let animationFrameId = null;
+
+                // Paleta de estilos dos símbolos com maior contraste e nitidez (preto, branco e detalhes em vermelho)
+                const styles = [
+                    { fill: 'rgba(38, 38, 42, 0.72)', stroke: 'rgba(255, 255, 255, 0.30)', lineWidth: 1.3 },
+                    { fill: 'rgba(28, 28, 32, 0.80)', stroke: 'rgba(255, 255, 255, 0.24)', lineWidth: 1.2 },
+                    { fill: 'rgba(255, 255, 255, 0.05)', stroke: 'rgba(255, 255, 255, 0.42)', lineWidth: 1.4 },
+                    { fill: 'rgba(52, 52, 58, 0.50)', stroke: 'rgba(255, 255, 255, 0.28)', lineWidth: 1.1 },
+                    { fill: 'transparent', stroke: 'rgba(255, 255, 255, 0.34)', lineWidth: 1.5 },
+                    // Apenas ~2 em cada 7 símbolos recebem destaque em vermelho mais visível
+                    { fill: 'transparent', stroke: 'rgba(229, 9, 20, 0.68)', lineWidth: 1.5 },
+                    { fill: 'rgba(229, 9, 20, 0.12)', stroke: 'rgba(229, 9, 20, 0.55)', lineWidth: 1.3 }
+                ];
+
+                /**
+                 * Escolhe o tipo de símbolo mantendo os triângulos como base
+                 * e distribuindo guitarras e notas musicais de forma equilibrada.
+                 */
+                function pickShapeType() {
+                    const rand = Math.random();
+                    if (rand < 0.56) return 'triangle';
+                    if (rand < 0.76) return 'guitar';
+                    if (rand < 0.88) return 'note';
+                    return 'doubleNote';
+                }
+
+                /**
+                 * Cria um conjunto de triângulos, guitarras e notas musicais em diversas posições e rotações.
+                 */
+                function createShapes() {
+                    shapes = [];
+                    const area = width * height;
+                    // Densidade aumentada (~2x mais símbolos) mantendo fluidez em qualquer tela
+                    const count = Math.max(52, Math.min(145, Math.floor(area / 10500)));
+
+                    for (let i = 0; i < count; i++) {
+                        const type = pickShapeType();
+                        let size;
+                        if (type === 'triangle') {
+                            size = 16 + Math.random() * 34;
+                        } else if (type === 'guitar') {
+                            size = 22 + Math.random() * 26;
+                        } else {
+                            size = 14 + Math.random() * 18;
+                        }
+
+                        shapes.push({
+                            type: type,
+                            x: Math.random() * width,
+                            y: Math.random() * height,
+                            size: size,
+                            rotation: Math.random() * Math.PI * 2,
+                            rotationSpeed: (Math.random() - 0.5) * 0.0045,
+                            vx: (Math.random() - 0.5) * 0.28,
+                            vy: (Math.random() - 0.5) * 0.28,
+                            depth: 0.3 + Math.random() * 0.9,
+                            style: styles[Math.floor(Math.random() * styles.length)]
+                        });
+                    }
+                }
+
+                /**
+                 * Redimensiona o canvas mantendo nitidez em telas Retina (HiDPI).
+                 */
+                function resizeCanvas() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    createShapes();
+                }
+
+                /**
+                 * Aplica preenchimento e contorno configurados para o símbolo atual.
+                 */
+                function applyStyle(style) {
+                    if (style.fill && style.fill !== 'transparent') {
+                        ctx.fillStyle = style.fill;
+                        ctx.fill();
+                    }
+                    ctx.strokeStyle = style.stroke;
+                    ctx.lineWidth = style.lineWidth;
+                    ctx.lineJoin = 'round';
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                }
+
+                /**
+                 * Desenha um triângulo equilátero centralizado na origem.
+                 */
+                function drawTriangle(size, style) {
+                    const h = (size * Math.sqrt(3)) / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -h * 0.62);
+                    ctx.lineTo(-size / 2, h * 0.38);
+                    ctx.lineTo(size / 2, h * 0.38);
+                    ctx.closePath();
+                    applyStyle(style);
+                }
+
+                /**
+                 * Desenha uma silhueta geométrica minimalista de guitarra elétrica.
+                 */
+                function drawGuitar(size, style) {
+                    const s = size / 24;
+                    ctx.save();
+                    ctx.scale(s, s);
+
+                    // Corpo geométrico da guitarra
+                    ctx.beginPath();
+                    ctx.moveTo(0, 2);
+                    ctx.lineTo(7, -1);
+                    ctx.lineTo(9, 4);
+                    ctx.lineTo(6, 8);
+                    ctx.lineTo(9, 13);
+                    ctx.lineTo(4, 17);
+                    ctx.lineTo(-4, 17);
+                    ctx.lineTo(-9, 13);
+                    ctx.lineTo(-6, 8);
+                    ctx.lineTo(-9, 3);
+                    ctx.lineTo(-5, -2);
+                    ctx.lineTo(0, 2);
+                    ctx.closePath();
+                    applyStyle(style);
+
+                    // Braço da guitarra
+                    ctx.beginPath();
+                    ctx.rect(-1.6, -15, 3.2, 16);
+                    applyStyle(style);
+
+                    // Headstock angular
+                    ctx.beginPath();
+                    ctx.moveTo(-2.2, -15);
+                    ctx.lineTo(-3.4, -21);
+                    ctx.lineTo(2.8, -22.5);
+                    ctx.lineTo(2.2, -15);
+                    ctx.closePath();
+                    applyStyle(style);
+
+                    ctx.restore();
+                }
+
+                /**
+                 * Desenha uma nota musical simples (colcheia) em traço geométrico.
+                 */
+                function drawNote(size, style) {
+                    const s = size / 18;
+                    ctx.save();
+                    ctx.scale(s, s);
+
+                    // Cabeça da nota
+                    ctx.beginPath();
+                    ctx.ellipse(-2, 6, 4.2, 3, -0.35, 0, Math.PI * 2);
+                    applyStyle(style);
+
+                    // Haste e bandeirola
+                    ctx.beginPath();
+                    ctx.moveTo(1.8, 5);
+                    ctx.lineTo(1.8, -9);
+                    ctx.lineTo(8, -5.5);
+                    ctx.lineTo(6.5, -2.5);
+                    ctx.strokeStyle = style.stroke;
+                    ctx.lineWidth = Math.max(1.2, style.lineWidth);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                /**
+                 * Desenha uma nota musical dupla (duas colcheias ligadas) em estilo minimalista.
+                 */
+                function drawDoubleNote(size, style) {
+                    const s = size / 20;
+                    ctx.save();
+                    ctx.scale(s, s);
+
+                    // Cabeça esquerda
+                    ctx.beginPath();
+                    ctx.ellipse(-6, 7, 3.6, 2.6, -0.35, 0, Math.PI * 2);
+                    applyStyle(style);
+
+                    // Cabeça direita
+                    ctx.beginPath();
+                    ctx.ellipse(5, 5, 3.6, 2.6, -0.35, 0, Math.PI * 2);
+                    applyStyle(style);
+
+                    // Hastes e barra superior
+                    ctx.beginPath();
+                    ctx.moveTo(-2.8, 6);
+                    ctx.lineTo(-2.8, -8);
+                    ctx.lineTo(8.2, -10.5);
+                    ctx.lineTo(8.2, 4);
+                    ctx.strokeStyle = style.stroke;
+                    ctx.lineWidth = Math.max(1.2, style.lineWidth);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                /**
+                 * Loop principal de animação com movimento contínuo e parallax suave.
+                 */
+                function draw() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Interpolação suave do parallax do mouse
+                    mouseX += (targetMouseX - mouseX) * 0.05;
+                    mouseY += (targetMouseY - mouseY) * 0.05;
+
+                    const margin = 60;
+
+                    for (let i = 0; i < shapes.length; i++) {
+                        const shape = shapes[i];
+
+                        shape.x += shape.vx;
+                        shape.y += shape.vy;
+                        shape.rotation += shape.rotationSpeed;
+
+                        // Reposiciona suavemente ao sair das bordas da tela
+                        if (shape.x < -margin) shape.x = width + margin;
+                        if (shape.x > width + margin) shape.x = -margin;
+                        if (shape.y < -margin) shape.y = height + margin;
+                        if (shape.y > height + margin) shape.y = -margin;
+
+                        const offsetX = mouseX * 18 * shape.depth;
+                        const offsetY = mouseY * 18 * shape.depth;
+
+                        ctx.save();
+                        ctx.translate(shape.x + offsetX, shape.y + offsetY);
+                        ctx.rotate(shape.rotation);
+
+                        if (shape.type === 'triangle') {
+                            drawTriangle(shape.size, shape.style);
+                        } else if (shape.type === 'guitar') {
+                            drawGuitar(shape.size, shape.style);
+                        } else if (shape.type === 'note') {
+                            drawNote(shape.size, shape.style);
+                        } else {
+                            drawDoubleNote(shape.size, shape.style);
+                        }
+
+                        ctx.restore();
+                    }
+
+                    animationFrameId = requestAnimationFrame(draw);
+                }
+
+                /**
+                 * Inicializa o canvas e garante que apenas um loop de animação rode por vez.
+                 */
+                function startAnimation() {
+                    resizeCanvas();
+                    if (animationFrameId) {
+                        cancelAnimationFrame(animationFrameId);
+                    }
+                    draw();
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                window.addEventListener('mousemove', function (e) {
+                    if (width > 0 && height > 0) {
+                        targetMouseX = (e.clientX / width - 0.5) * 2;
+                        targetMouseY = (e.clientY / height - 0.5) * 2;
+                    }
+                });
+
+                window.addEventListener('load', startAnimation);
+                if (document.readyState === 'complete') {
+                    startAnimation();
+                }
+            } catch (err) {
+                console.error('Erro ao inicializar o fundo animado:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
